@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4742
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.avretailops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4742")
+  (:iri-base "https://itonami.cloud/ns/av-retail-ops#")
+
+  (class :av-retail-ops/AvProduct
+    (:extends [:kotoba/Resource])
+    (:implements [:av-retail-ops/DomainGovernedArtifact])
+    (:primary-key :av-retail-ops/productId)
+    (:required [:av-retail-ops/productId :av-retail-ops/productName :av-retail-ops/category :av-retail-ops/unitPrice :av-retail-ops/stockQuantity :av-retail-ops/isDiscontinued :av-retail-ops/lastRestockedAt :av-retail-ops/orderId])
+    (:invariant "stockQuantity must be >= 0 at all times.")
+    (:meaning "Tracks stock levels and restock cadence for AV equipment SKUs."))
+
+  (class :av-retail-ops/SalesTransaction
+    (:extends [:kotoba/Resource])
+    (:implements [:av-retail-ops/DomainGovernedArtifact])
+    (:primary-key :av-retail-ops/transactionId)
+    (:required [:av-retail-ops/transactionId :av-retail-ops/totalAmount :av-retail-ops/paymentMethod :av-retail-ops/transactionTimestamp :av-retail-ops/isReturn :av-retail-ops/staffMemberId :av-retail-ops/productId :av-retail-ops/scheduleId])
+    (:invariant "totalAmount must be > 0 for non-return transactions.")
+    (:meaning "Immutable audit ledger of point-of-sale events for AV equipment."))
+
+  (class :av-retail-ops/WarrantyRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:av-retail-ops/DomainGovernedArtifact])
+    (:primary-key :av-retail-ops/registrationId)
+    (:required [:av-retail-ops/registrationId :av-retail-ops/purchaserName :av-retail-ops/productId :av-retail-ops/registrationDate :av-retail-ops/expiryDate :av-retail-ops/hasConcernFlag])
+    (:invariant "expiryDate must be after registrationDate.")
+    (:meaning "Registry of warranty registrations and concern flags for purchased AV products."))
+
+  (class :av-retail-ops/VendorSupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:av-retail-ops/DomainGovernedArtifact])
+    (:primary-key :av-retail-ops/orderId)
+    (:required [:av-retail-ops/orderId :av-retail-ops/vendorName :av-retail-ops/orderedQuantity :av-retail-ops/orderDate :av-retail-ops/expectedDeliveryDate :av-retail-ops/isFulfilled :av-retail-ops/scheduleId])
+    (:invariant "orderedQuantity must be > 0.")
+    (:meaning "Coordinates purchase orders with registered AV-equipment vendors."))
+
+  (class :av-retail-ops/FloorStaffSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:av-retail-ops/DomainGovernedArtifact])
+    (:primary-key :av-retail-ops/scheduleId)
+    (:required [:av-retail-ops/scheduleId :av-retail-ops/staffName :av-retail-ops/role :av-retail-ops/shiftStart :av-retail-ops/shiftEnd :av-retail-ops/isOnDeliveryRoute])
+    (:invariant "shiftEnd must be after shiftStart.")
+    (:meaning "Manages shift assignments for floor-staff and delivery personnel."))
+
+  (relation :av-retail-ops/productSoldInTransaction
+    (:from :av-retail-ops/AvProduct)
+    (:to :av-retail-ops/SalesTransaction)
+    (:foreign-key :av-retail-ops/productId))
+
+  (relation :av-retail-ops/productCoveredByWarranty
+    (:from :av-retail-ops/AvProduct)
+    (:to :av-retail-ops/WarrantyRegistration)
+    (:foreign-key :av-retail-ops/productId))
+
+  (relation :av-retail-ops/vendorFulfillsSupplyOrder
+    (:from :av-retail-ops/VendorSupplyOrder)
+    (:to :av-retail-ops/AvProduct)
+    (:foreign-key :av-retail-ops/orderId))
+
+  (relation :av-retail-ops/staffProcessesTransaction
+    (:from :av-retail-ops/FloorStaffSchedule)
+    (:to :av-retail-ops/SalesTransaction)
+    (:foreign-key :av-retail-ops/scheduleId))
+
+  (relation :av-retail-ops/staffAssignedToDelivery
+    (:from :av-retail-ops/FloorStaffSchedule)
+    (:to :av-retail-ops/VendorSupplyOrder)
+    (:foreign-key :av-retail-ops/scheduleId))
+
+  (action :av-retail-ops/log-av-sale
+    (:target :av-retail-ops/SalesTransaction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new point-of-sale transaction for AV equipment sold at the specialty store."))
+
+  (action :av-retail-ops/register-warranty-concern
+    (:target :av-retail-ops/WarrantyRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "File or flag a warranty concern for a purchased AV product."))
+
+  (action :av-retail-ops/place-vendor-supply-order
+    (:target :av-retail-ops/VendorSupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new purchase order with a registered AV-equipment vendor to replenish inventory."))
+
+  (action :av-retail-ops/update-inventory-level
+    (:target :av-retail-ops/AvProduct)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adjust the on-hand stock quantity for an AV product after restock or sale."))
+
+  (action :av-retail-ops/assign-floor-staff-shift
+    (:target :av-retail-ops/FloorStaffSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule a floor-staff or delivery person for a shift at the store."))
+
+)
