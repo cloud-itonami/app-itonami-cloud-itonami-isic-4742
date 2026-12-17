@@ -1,5 +1,3 @@
-export { assignFloorStaffShift } from './actions/assignFloorStaffShift.js';
-export { logAvSale } from './actions/logAvSale.js';
-export { placeVendorSupplyOrder } from './actions/placeVendorSupplyOrder.js';
-export { registerWarrantyConcern } from './actions/registerWarrantyConcern.js';
-export { updateInventoryLevel } from './actions/updateInventoryLevel.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SalesTransaction } from './SalesTransaction.js';
-import type { WarrantyRegistration } from './WarrantyRegistration.js';
-import type { VendorSupplyOrder } from './VendorSupplyOrder.js';
+import type { Isic4742SchemeEntry } from './Isic4742SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AvProduct {
+export namespace Isic4742Receipt {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDiscontinued'
-    | 'lastRestockedAt'
-    | 'orderId'
-    | 'productId'
-    | 'productName'
-    | 'stockQuantity'
-    | 'unitPrice'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly order: $SingleLinkAccessor<VendorSupplyOrder>;
-    readonly transactions: SalesTransaction.ObjectSet;
-    readonly warrantyRegistrations: WarrantyRegistration.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4742SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,45 +70,39 @@ export namespace AvProduct {
     /**
      *   property status: active
      *
-     *   display name: 'IsDiscontinued'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDiscontinued: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRestockedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastRestockedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductId'
+     *   display name: 'RootCid'
      */
-    readonly productId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly productName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StockQuantity'
+     *   display name: 'StorageBackend'
      */
-    readonly stockQuantity: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnitPrice'
-     */
-    readonly unitPrice: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,38 +115,44 @@ export namespace AvProduct {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AvProduct, AvProduct.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4742Receipt, Isic4742Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AvProduct.Props = keyof AvProduct.Props,
-  > = $Osdk.Instance<AvProduct, OPTIONS, K>;
+    K extends keyof Isic4742Receipt.Props = keyof Isic4742Receipt.Props,
+  > = $Osdk.Instance<Isic4742Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AvProduct.Props = keyof AvProduct.Props,
+    K extends keyof Isic4742Receipt.Props = keyof Isic4742Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AvProduct extends $ObjectTypeDefinition {
+export interface Isic4742Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AvProduct';
-  primaryKeyApiName: 'productId';
+  apiName: 'Isic4742Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AvProduct.ObjectSet;
-    props: AvProduct.Props;
-    linksType: AvProduct.Links;
-    strictProps: AvProduct.StrictProps;
-    requiredProps: 'productId';
-    apiName: 'AvProduct';
-    description: 'A retail SKU for audio or video equipment sold in the specialty store (TVs, home-theater systems, speakers, headphones, car audio, projectors, etc.).';
-    displayName: 'AV Equipment Product';
+    objectSet: Isic4742Receipt.ObjectSet;
+    props: Isic4742Receipt.Props;
+    linksType: Isic4742Receipt.Links;
+    strictProps: Isic4742Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4742Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4742.';
+    displayName: 'ISIC-4742 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,26 +160,24 @@ export interface AvProduct extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      order: $ObjectMetadata.Link<VendorSupplyOrder, false>;
-      transactions: $ObjectMetadata.Link<SalesTransaction, true>;
-      warrantyRegistrations: $ObjectMetadata.Link<WarrantyRegistration, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4742SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'productId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,45 +205,39 @@ export interface AvProduct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDiscontinued'
+       *   display name: 'OntologyVerificationState'
        */
-      isDiscontinued: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRestockedAt'
+       *   display name: 'ReceiptId'
        */
-      lastRestockedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductId'
+       *   display name: 'RootCid'
        */
-      productId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductName'
+       *   display name: 'SchemeEntryId'
        */
-      productName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StockQuantity'
+       *   display name: 'StorageBackend'
        */
-      stockQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnitPrice'
-       */
-      unitPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,22 +250,28 @@ export interface AvProduct extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AvProduct';
+    rid: 'ri.Isic4742Receipt';
     status: 'ACTIVE';
-    titleProperty: 'productId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AvProduct = {
+export const Isic4742Receipt = {
   type: 'object',
-  apiName: 'AvProduct',
+  apiName: 'Isic4742Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'productId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AvProduct',
+    rid: 'ri.Isic4742Receipt',
   },
-} satisfies AvProduct & { internalDoNotUseMetadata: { rid: string } } as AvProduct;
+} satisfies Isic4742Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4742Receipt;

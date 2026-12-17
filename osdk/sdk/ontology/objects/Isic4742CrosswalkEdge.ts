@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SalesTransaction } from './SalesTransaction.js';
-import type { VendorSupplyOrder } from './VendorSupplyOrder.js';
+import type { Isic4742ConceptNode } from './Isic4742ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FloorStaffSchedule {
+export namespace Isic4742CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnDeliveryRoute'
-    | 'role'
-    | 'scheduleId'
-    | 'shiftEnd'
-    | 'shiftStart'
-    | 'staffName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deliveryOrders: VendorSupplyOrder.ObjectSet;
-    readonly processedTransactions: SalesTransaction.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4742ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -64,39 +82,33 @@ export namespace FloorStaffSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnDeliveryRoute'
+     *   display name: 'MappingRelation'
      */
-    readonly isOnDeliveryRoute: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Role'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly role: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduleId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'TargetConceptCode'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StaffName'
-     */
-    readonly staffName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace FloorStaffSchedule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FloorStaffSchedule, FloorStaffSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4742CrosswalkEdge, Isic4742CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FloorStaffSchedule.Props = keyof FloorStaffSchedule.Props,
-  > = $Osdk.Instance<FloorStaffSchedule, OPTIONS, K>;
+    K extends keyof Isic4742CrosswalkEdge.Props = keyof Isic4742CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4742CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FloorStaffSchedule.Props = keyof FloorStaffSchedule.Props,
+    K extends keyof Isic4742CrosswalkEdge.Props = keyof Isic4742CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FloorStaffSchedule extends $ObjectTypeDefinition {
+export interface Isic4742CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FloorStaffSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Isic4742CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FloorStaffSchedule.ObjectSet;
-    props: FloorStaffSchedule.Props;
-    linksType: FloorStaffSchedule.Links;
-    strictProps: FloorStaffSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'FloorStaffSchedule';
-    description: 'A scheduling record for floor-staff or delivery personnel assigned to shifts at the AV specialty store.';
-    displayName: 'Floor Staff Schedule';
+    objectSet: Isic4742CrosswalkEdge.ObjectSet;
+    props: Isic4742CrosswalkEdge.Props;
+    linksType: Isic4742CrosswalkEdge.Links;
+    strictProps: Isic4742CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4742CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4742 concepts to external registries.';
+    displayName: 'ISIC-4742 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,42 @@ export interface FloorStaffSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deliveryOrders: $ObjectMetadata.Link<VendorSupplyOrder, true>;
-      processedTransactions: $ObjectMetadata.Link<SalesTransaction, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4742ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +217,33 @@ export interface FloorStaffSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnDeliveryRoute'
+       *   display name: 'MappingRelation'
        */
-      isOnDeliveryRoute: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Role'
+       *   display name: 'OntologyVerificationState'
        */
-      role: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'TargetConceptCode'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'TargetSchemeCode'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StaffName'
-       */
-      staffName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface FloorStaffSchedule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FloorStaffSchedule';
+    rid: 'ri.Isic4742CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FloorStaffSchedule = {
+export const Isic4742CrosswalkEdge = {
   type: 'object',
-  apiName: 'FloorStaffSchedule',
+  apiName: 'Isic4742CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FloorStaffSchedule',
+    rid: 'ri.Isic4742CrosswalkEdge',
   },
-} satisfies FloorStaffSchedule & { internalDoNotUseMetadata: { rid: string } } as FloorStaffSchedule;
+} satisfies Isic4742CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4742CrosswalkEdge;
